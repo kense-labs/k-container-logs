@@ -18,5 +18,8 @@ fn main() {
     }
     os_reader::close(fd); assert(delete_file(file) && n == 5 && container_logs::finish(s, buffer) == 0);
     assert(container_logs::demux_logs(str(stamp, "stderr P \n"), 0, s, a, b, result, value) == 0 && container_logs::finish(s, "") == 5);
+    var tz_a = str(""); var tz_b = str(""); var tz_v = str(""); var tz_s = container_logs::Streams { .. }; var tz_r = container_logs::Line { .. };
+    assert(container_logs::demux_logs("2026-01-01T08:00:00.001+08:00 stdout F ok\n", 16, tz_s, tz_a, tz_b, tz_r, tz_v) == 0 && tz_v[..] == "ok");
+    assert(container_logs::demux_logs("2026-01-01T00:00:00.001-05:30 stdout F ok2\n", 16, tz_s, tz_a, tz_b, tz_r, tz_v) == 0 && tz_v[..] == "ok2");
     assert(container_logs::logs_diagnostic(4) == "log size limit"); print("E2E OK");
 }
