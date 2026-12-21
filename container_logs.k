@@ -3,7 +3,7 @@ import std;
 import .internal.log_time;
 struct Line { stderr: bool = false, complete: bool = false, seconds: i64 = 0, nanos: i64 = 0, used: i64 = 0 }
 struct Streams { stdout_open: bool = false, stderr_open: bool = false }
-fn logs_diagnostic(rc: i64) -> const u8[:] {
+inline fn logs_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; } if rc == 1 { return "need more bytes"; } if rc == 2 { return "invalid timestamp"; }
     if rc == 3 { return "invalid stream or tag"; } if rc == 4 { return "log size limit"; } return "incomplete stream at EOF";
 }
@@ -28,6 +28,6 @@ fn demux_logs(wire: const u8[:], limit: i64, state: Streams&, stdout: u8[>..]&, 
     if error { state.stderr_open = !full; } else { state.stdout_open = !full; }
     line = Line { error, full, seconds, ns, stop + 1 }; return 0;
 }
-fn finish(state: const Streams&, pending: const u8[:]) -> i64 {
+inline fn finish(state: const Streams&, pending: const u8[:]) -> i64 {
     if state.stdout_open || state.stderr_open || pending.len > 0 { return 5; } return 0;
 }

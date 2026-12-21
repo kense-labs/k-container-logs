@@ -2,8 +2,8 @@ namespace log_time;
 
 import std;
 
-fn digits(s: const u8[:]) -> i64 { var v = 0; for c in s { if !ascii::is_digit(c) { return -1; } v = v * 10 + (c - '0'); } return v; }
-fn parse_timestamp(s: const u8[:]) -> i64, i64, bool {
+inline fn digits(s: const u8[:]) -> i64 { var v = 0; for c in s { if !ascii::is_digit(c) { return -1; } v = v * 10 + (c - '0'); } return v; }
+inline fn parse_timestamp(s: const u8[:]) -> i64, i64, bool {
     if s.len < 20 || s[4] != '-' || s[7] != '-' || (s[10] != 'T' && s[10] != 't') || s[13] != ':' || s[16] != ':' { return 0, 0, false; }
     let y = digits(s[..4]); let m = digits(s[5..7]); let d = digits(s[8..10]); let h = digits(s[11..13]); let mi = digits(s[14..16]); let sec = digits(s[17..19]);
     if y < 1 || m < 1 || m > 12 || h < 0 || h >= 24 || mi < 0 || mi >= 60 || sec < 0 || sec >= 60 { return 0, 0, false; }
